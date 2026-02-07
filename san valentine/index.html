@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI valentine Pelonchita ❤️</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.2);
+            max-width: 90%;
+            width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #c2185b;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            min-height: 60px; /* Para evitar saltos si cambia el texto */
+        }
+
+        img {
+            width: 100%;
+            max-width: 300px;
+            height: 250px; /* Altura fija para que no baile la pantalla */
+            object-fit: contain; /* Ajusta la imagen sin estirarla */
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap; /* Para que se acomoden si crecen mucho */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #btnSi {
+            background-color: #e91e63;
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        #btnSi:hover {
+            transform: scale(1.05);
+            background-color: #d81b60;
+        }
+
+        #btnNo {
+            background-color: #ffcdd2;
+            color: #c62828;
+        }
+
+        #mensajeFinal {
+            display: none;
+            color: #880e4f;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: aparecer 1s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="titulo">¿Quieres usted mi bella dama ser mi San Valentine :3?</h1>
+        
+        <img src="025001_Code_3.gif" id="imagenPrincipal" alt="San Valentin">
+
+        <div class="botones">
+            <button id="btnSi" onclick="aceptar()">¡zi!</button>
+            <button id="btnNo" onclick="rechazar()">ño</button>
+        </div>
+
+        <div id="mensajeFinal">
+            ¡Siiii! Sabia que usted era sabia mamoi ❤️<br>
+            TI AMOOOOOOOOOOOO :3
+        </div>
+    </div>
+
+    <script>
+        let contador = 0;
+        const imagen = document.getElementById('imagenPrincipal');
+        const titulo = document.getElementById('titulo');
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+
+        function rechazar() {
+            contador++;
+            
+            // Hacemos crecer el botón de SI cada vez que dice NO
+            let tamanoActual = 1.2 + (contador * 0.5);
+            btnSi.style.transform = `scale(${tamanoActual})`;
+
+            if (contador === 1) {
+                // PRIMER NO
+                titulo.innerText = "¿Estás segura? 🤨";
+                imagen.src = "triste1.gif"; // Asegúrate de tener esta imagen
+            } 
+            else if (contador === 2) {
+                // SEGUNDO NO
+                titulo.innerText = "Usted debe de decir que zi 🥺 ";
+                imagen.src = "triste2.gif"; // Asegúrate de tener esta imagen
+            } 
+            else if (contador === 3) {
+                // TERCER NO
+                titulo.innerText = "¿porque 3 veces ño? 🥺";
+                imagen.src = "triste3.gif"; // Asegúrate de tener esta imagen
+                
+                // Opción A: Desaparecer el botón NO para que ya no pueda seguir
+                btnNo.style.display = 'none';
+                
+                // Opción B: Cambiar el texto del botón NO a "Sí" (Descomenta la linea de abajo si prefieres esto)
+                // btnNo.innerText = "Sí"; btnNo.onclick = aceptar; btnNo.style.backgroundColor = "#e91e63"; btnNo.style.color = "white";
+            }
+        }
+
+        function aceptar() {
+            document.querySelector('.botones').style.display = 'none';
+            titulo.style.display = 'none'; // Ocultamos la pregunta
+            imagen.src = "acepto.gif"; // Vuelve al gif feliz original (o pon otro de celebración)
+            imagen.style.height = "300px";
+            document.getElementById('mensajeFinal').style.display = 'block';
+            
+            // Restaurar tamaño imagen si se cambió
+            imagen.style.transform = "scale(1.1)";
+            
+            lanzarConfeti();
+        }
+
+        function lanzarConfeti() {
+            for(let i=0; i<50; i++) {
+                let corazon = document.createElement('div');
+                corazon.innerHTML = '❤️';
+                corazon.style.position = 'fixed';
+                corazon.style.left = Math.random() * 100 + 'vw';
+                corazon.style.top = '-10px';
+                corazon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                corazon.style.zIndex = '1000';
+                corazon.style.animation = 'caer ' + (Math.random() * 3 + 2) + 's linear';
+                document.body.appendChild(corazon);
+                
+                let style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes caer {
+                        to { transform: translateY(100vh) rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
